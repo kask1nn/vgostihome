@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ВГОСТИ — Банкетные и гостевые дома до 35 персон в Екатеринбурге</title>
-  <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=35" />
 </head>
 <body>
 
@@ -12,7 +15,7 @@
   <div class="top-utility">
     <div class="container util-row">
       <div class="city-wrap">
-        <span>📍 Екатеринбург • ул. Брусянская, 14 и ул. Даманцев, 14</span>
+        <span>Екатеринбург • ул. Брусянская, 14 и ул. Даманцев, 14</span>
         <a href="tel:+79126554074" class="header-phone">+7 (912) 655-40-74</a>
       </div>
       <div class="b2b-links">
@@ -35,52 +38,80 @@
         <span>/</span>
         <a href="#" class="js-tg-chan" target="_blank">Канал ТГ</a>
       </div>
-      <a href="#calc" class="btn-nav js-scroll-calc">Рассчитать стоимость</a>
+      <a href="#calc" class="btn-nav">Рассчитать стоимость</a>
     </div>
   </div>
 </header>
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-shell">
-      <div class="hero-grid hero-mebel-layout">
-        <div class="hero-main">
-          <div class="hero-kicker">Аренда банкетных и гостевых домов в Екатеринбурге</div>
-          <h1>БАНКЕТНЫЕ ДОМА <span>ДЛЯ ПРАЗДНИКОВ ДО 35 ПЕРСОН</span></h1>
-          <p class="hero-sub">Просторные площадки в посёлке Исток для свадеб, дней рождения и корпоративов с удобным выездом с ЕКАД и закрытой территорией.</p>
-          <ul class="hero-bullets">
-            <li>• Залы 50 и 60 м²</li>
-            <li>• Отдельные спальни</li>
-            <li>• Парковка на 12–14 авто</li>
-            <li>• Своя еда или кейтеринг</li>
-          </ul>
-          <div class="hero-cta-row">
-            <a href="#calc" class="btn-solid js-scroll-calc">Рассчитать стоимость</a>
-            <a href="#catalog" class="btn-hero-ghost">Выбрать дом</a>
+<div id="hero-sticky-wrap" class="hero-sticky-wrap">
+    <section class="hero-sticky-stage">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-slides-box">
+          <div id="hero-step-1" class="hero-slide is-active">
+            <div class="hero-s1-grid">
+              <div class="hero-s1-left">
+                <div class="hero-badge">Два банкетных дома в Екатеринбурге</div>
+                <h1>Банкетные дома <span>под ваш праздник</span></h1>
+                <p class="hero-lead">Просторные загородные площадки в посёлке Исток для свадеб, дней рождения и корпоративов до 35 персон с удобным выездом с ЕКАД.</p>
+              </div>
+              <div class="hero-s1-right">
+                <div class="hero-big-stat">
+                  <strong>20 000+</strong>
+                  <span>довольных гостей за всё время работы</span>
+                </div>
+                <div class="hero-s1-pills">
+                  <div class="mini-glass-pill"><strong>до 35 чел.</strong><span>вместимость залов</span></div>
+                  <div class="mini-glass-pill"><strong>2 дома</strong><span>в черте города</span></div>
+                  <div class="mini-glass-pill"><strong>24 / 7</strong><span>поддержка менеджера</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div id="hero-step-2" class="hero-slide">
+            <div class="hero-s2-grid">
+              <div class="hero-s2-glass">
+                <div class="hero-badge">Мероприятия под ключ в посёлке Исток</div>
+                <h2>Залы 50 и 60 м², отдельные спальни и закрытая территория</h2>
+                <p>Отмечайте праздник без посторонних: вся территория, музыкальная техника и парковка в вашем распоряжении.</p>
+                <ul class="hero-check-list">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Своя еда или кейтеринг</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Парковка на 12–14 авто</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Отдельные спальни</li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Баня и мангальная зона</li>
+                </ul>
+              </div>
+              <div class="hero-s2-cta">
+                <h3>Узнайте точную стоимость аренды и банкета за 1 минуту</h3>
+                <p>Выберите дом, дату и число гостей в онлайн-калькуляторе и сразу отправьте расчёт в Telegram.</p>
+                <a href="#calc" class="btn-solid">Рассчитать стоимость</a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
   
-      <div class="hero-stats hero-stats-4">
-        <div class="stat-card glass-stat">
-          <strong>20 000+</strong>
-          <span>довольных гостей за всё время</span>
-        </div>
-        <div class="stat-card glass-stat">
-          <strong>до 35 чел.</strong>
-          <span>вместимость банкетных залов</span>
-        </div>
-        <div class="stat-card glass-stat">
-          <strong>2 дома</strong>
-          <span>на Брусянской, 14 и Даманцев, 14</span>
-        </div>
-        <div class="stat-card glass-stat">
-          <strong>24 / 7</strong>
-          <span>менеджер на связи и удобный заезд</span>
+        <div class="hero-dock">
+          <a href="#calc" class="dock-card js-dock-pick" data-house="Брусянская, 14">
+            <img src="1.jpg" alt="Брусянская, 14" />
+            <div><strong>Дом на Брусянской, 14</strong><span>от 17 000 ₽</span></div>
+          </a>
+          <a href="#calc" class="dock-card js-dock-pick" data-house="Даманцев, 14">
+            <img src="2.jpg" alt="Домик Луна" />
+            <div><strong>Домик Луна (Даманцев, 14)</strong><span>от 17 000 ₽</span></div>
+          </a>
+          <a href="#catalog" class="dock-card">
+            <img src="3.jpg" alt="Банкетные залы" />
+            <div><strong>Банкетные залы</strong><span>до 35 персон</span></div>
+          </a>
+          <a href="#calc" class="dock-card">
+            <img src="6.jpg" alt="Баня и сервировка" />
+            <div><strong>Баня и сервировка</strong><span>под ключ</span></div>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
   <section id="catalog" class="section section-white">
     <div class="container">
       <div class="sec-head">
@@ -104,6 +135,7 @@
       <div id="catalog-grid" class="cards"></div>
     </div>
   </section>
+  
   <section id="advantages" class="section section-milk">
     <div class="container">
       <div class="sec-head">
@@ -113,18 +145,22 @@
   
       <div class="adv-grid">
         <div class="adv-card">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2.5-5h-9L5 12v5z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg></div>
           <h3>Удобный подъезд для такси и доставки</h3>
           <p>Оба дома находятся в удобной транспортной доступности (Компрессорный / Исток, выезд с ЕКАД): гости легко доезжают на такси, а курьеры доставки еды приезжают без задержек.</p>
         </div>
         <div class="adv-card">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
           <h3>Большие банкетные залы 50–60 м²</h3>
           <p>Светлые просторные залы с банкетной мебелью, музыкальной аппаратурой, ТВ и оборудованной кухней для комфортной рассадки до 35 персон.</p>
         </div>
         <div class="adv-card">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div>
           <h3>Своя парковка на 12–14 машин</h3>
           <p>Закрытая территория с вместительной парковкой прямо у дома — всем приглашённым хватит места для автомобилей.</p>
         </div>
         <div class="adv-card">
+          <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></div>
           <h3>Поддержка менеджеров 24/7</h3>
           <p>Помогаем с организацией, подбором кейтеринга, сервировкой и остаёмся на связи круглосуточно на протяжении всего вашего мероприятия.</p>
         </div>
@@ -144,7 +180,7 @@
             <label>1. Выберите гостевой дом</label>
             <div class="pills" id="apt-pills">
               <button type="button" class="pill active" data-house="Брусянская, 14" data-weekday="17000" data-weekend="25000">ул. Брусянская, 14 (зал 50 м², до 30 чел.)</button>
-              <button type="button" class="pill" data-house="Даманцев, 14" data-weekday="20000" data-weekend="29000">ул. Даманцев, 14 (зал 60 м², до 35 чел.)</button>
+              <button type="button" class="pill" data-house="Даманцев, 14" data-weekday="17000" data-weekend="25000">Домик Луна • Даманцев, 14 (зал 60 м², до 35 чел.)</button>
             </div>
           </div>
   
@@ -173,9 +209,21 @@
           <div class="field-group no-mb">
             <label>4. Дополнительные услуги</label>
             <div class="checks-list">
-              <label><input type="checkbox" class="calc-opt" data-once="3500" data-optname="Банкетная сервировка столов" /> Банкетная сервировка столов (+3 500 ₽)</label>
-              <label><input type="checkbox" class="calc-opt" data-once="2000" data-optname="Мангальная зона с решётками и шампурами" /> Мангальная зона с инвентарём (+2 000 ₽)</label>
-              <label><input type="checkbox" class="calc-opt" data-once="4000" data-optname="Продление мероприятия (+2 часа)" /> Продление мероприятия на 2 часа (+4 000 ₽)</label>
+              <label class="opt-card">
+                <input type="checkbox" class="calc-opt" data-once="3500" data-optname="Банкетная сервировка столов" />
+                <span class="custom-chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Банкетная сервировка столов (+3 500 ₽)</span>
+              </label>
+              <label class="opt-card">
+                <input type="checkbox" class="calc-opt" data-once="2000" data-optname="Мангальная зона с решётками и шампурами" />
+                <span class="custom-chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Мангальная зона с инвентарём (+2 000 ₽)</span>
+              </label>
+              <label class="opt-card">
+                <input type="checkbox" class="calc-opt" data-once="4000" data-optname="Продление мероприятия (+2 часа)" />
+                <span class="custom-chk"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Продление мероприятия на 2 часа (+4 000 ₽)</span>
+              </label>
             </div>
           </div>
         </div>
@@ -201,7 +249,7 @@
                 <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px;">Выбранный дом</label>
                 <select id="b-house" class="input">
                   <option value="Брусянская, 14" selected>ул. Брусянская, 14 (до 30 персон)</option>
-                  <option value="Даманцев, 14">ул. Даманцев, 14 (до 35 персон)</option>
+                  <option value="Даманцев, 14">Домик Луна • ул. Даманцев, 14 (до 35 персон)</option>
                 </select>
               </div>
               <input type="tel" id="b-phone" class="input" placeholder="Ваш телефон для связи" required />
@@ -318,9 +366,10 @@
     </div>
     <button type="button" id="chat-toggle" class="chat-fab" title="Задать вопрос менеджеру">
       <span class="chat-fab-dot"></span>
-      💬
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     </button>
   </div>
+  
   <footer>
     <div class="container foot-grid">
       <div>
@@ -343,7 +392,7 @@
   
   <div id="qv-modal" class="modal-backdrop"></div>
   
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=30"></script>
   </body>
   </html>
-              
+          

@@ -37,11 +37,11 @@
         imgs: ["1.jpg", ...g12.slice(0, 11)]
       },
       {
-        title: "Гостевой дом «Луна» на ул. Даманцев, 14",
+        title: "Домик Луна на ул. Даманцев, 14",
         area: "Даманцев, 14",
         addr: "г. Екатеринбург, ул. Даманцев, 14 • Зал 60 м²",
         cap: 35,
-        priceText: "от 20 000 ₽/сут.",
+        priceText: "от 17 000 ₽/сут.",
         tags: ["Зал 60 м²", "До 35 персон", "Парковка 12–14 авто", "Спальные комнаты"],
         imgs: ["2.jpg", ...g12.slice(0, 11)]
       },
@@ -262,7 +262,7 @@
         const barFill = document.createElement("div");
         barFill.style.cssText = "width:100%;height:100%;background:var(--accent);transform-origin:left center;will-change:transform;";
         const knob = document.createElement("div");
-        knob.style.cssText = "position:absolute;top:50%;left:0;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 4px 12px rgba(15,118,110,0.42);will-change:transform;pointer-events:none;";
+        knob.style.cssText = "position:absolute;top:50%;left:0;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 4px 12px rgba(27,107,90,0.42);will-change:transform;pointer-events:none;";
         rail.appendChild(barFill);
         wrap.appendChild(rail);
         wrap.appendChild(knob);
@@ -537,31 +537,80 @@
         }
       }
     
-      const heroSec = document.querySelector(".hero");
+      const stickyWrap = document.getElementById("hero-sticky-wrap");
+      const step1El = document.getElementById("hero-step-1");
+      const step2El = document.getElementById("hero-step-2");
       const heroBg = document.querySelector(".hero-bg");
-      const heroGrid = document.querySelector(".hero-grid");
       let heroTick = false;
     
-      function updateHeroParallax() {
+      function updateStickyHero() {
         heroTick = false;
-        if (!heroSec) return;
-        const h = heroSec.offsetHeight || window.innerHeight;
-        const y = Math.min(Math.max(window.scrollY, 0), h);
-        const progress = y / h;
-        if (heroBg) {
-          heroBg.style.transform = "translate3d(0, " + (y * 0.28).toFixed(1) + "px, 0) scale(" + (1 + progress * 0.05).toFixed(4) + ")";
+        if (!stickyWrap) return;
+    
+        if (window.innerWidth <= 768) {
+          if (step1El) { step1El.style.opacity = "1"; step1El.style.transform = "none"; step1El.style.pointerEvents = "auto"; }
+          if (step2El) { step2El.style.opacity = "1"; step2El.style.transform = "none"; step2El.style.pointerEvents = "auto"; }
+          return;
         }
-        if (heroGrid) {
-          heroGrid.style.transform = "translate3d(0, " + (-y * 0.16).toFixed(1) + "px, 0)";
-          heroGrid.style.opacity = Math.max(0, 1 - progress * 1.35).toFixed(3);
+    
+        const rect = stickyWrap.getBoundingClientRect();
+        const maxScroll = stickyWrap.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+    
+        const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+        const p = scrolled / maxScroll;
+    
+        if (heroBg) {
+          heroBg.style.transform = "scale(" + (1 + p * 0.05).toFixed(4) + ")";
+        }
+    
+        if (step1El && step2El) {
+          if (p <= 0.35) {
+            step1El.style.opacity = "1";
+            step1El.style.transform = "translateY(0px)";
+            step1El.style.pointerEvents = "auto";
+    
+            step2El.style.opacity = "0";
+            step2El.style.transform = "translateY(20px)";
+            step2El.style.pointerEvents = "none";
+          } else if (p < 0.55) {
+            const t = (p - 0.35) / 0.20;
+            step1El.style.opacity = (1 - t).toFixed(3);
+            step1El.style.transform = "translateY(" + (-20 * t).toFixed(1) + "px)";
+            step1El.style.pointerEvents = t < 0.5 ? "auto" : "none";
+    
+            step2El.style.opacity = t.toFixed(3);
+            step2El.style.transform = "translateY(" + (20 * (1 - t)).toFixed(1) + "px)";
+            step2El.style.pointerEvents = t >= 0.5 ? "auto" : "none";
+          } else {
+            step1El.style.opacity = "0";
+            step1El.style.transform = "translateY(-20px)";
+            step1El.style.pointerEvents = "none";
+    
+            step2El.style.opacity = "1";
+            step2El.style.transform = "translateY(0px)";
+            step2El.style.pointerEvents = "auto";
+          }
         }
       }
     
       window.addEventListener("scroll", () => {
         if (!heroTick) {
           heroTick = true;
-          requestAnimationFrame(updateHeroParallax);
+          requestAnimationFrame(updateStickyHero);
         }
       }, { passive: true });
+      window.addEventListener("resize", updateStickyHero, { passive: true });
+      updateStickyHero();
+    
+      document.querySelectorAll(".js-dock-pick").forEach(card => {
+        card.addEventListener("click", () => {
+          if (card.dataset.house) {
+            selectHouseByName(card.dataset.house);
+            updateCalc(animTarget);
+            pulsePrice();
+          }
+        });
+      });
     })();
                           
