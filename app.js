@@ -24,71 +24,70 @@
       });
     });
   
-    const g12 = ["2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "1.jpg"];
-  
     const houses = [
-      {
-        title: "Гостевой дом на ул. Брусянской, 14",
-        area: "Брусянская, 14",
-        addr: "г. Екатеринбург, ул. Брусянская, 14 • Зал 50 м²",
-        cap: 30,
-        priceText: "от 17 000 ₽/сут.",
-        tags: ["Зал 50 м²", "До 30 персон", "Парковка 12–14 авто", "Спальные комнаты"],
-        imgs: ["1.jpg", ...g12.slice(0, 11)]
-      },
-      {
-        title: "Домик Луна на ул. Даманцев, 14",
-        area: "Даманцев, 14",
-        addr: "г. Екатеринбург, ул. Даманцев, 14 • Зал 60 м²",
-        cap: 35,
-        priceText: "от 17 000 ₽/сут.",
-        tags: ["Зал 60 м²", "До 35 персон", "Парковка 12–14 авто", "Спальные комнаты"],
-        imgs: ["2.jpg", ...g12.slice(0, 11)]
-      },
-      {
-        title: "Банкетный зал 60 м² (Даманцев, 14)",
-        area: "Даманцев, 14",
-        addr: "Просторная банкетная зона для свадеб, юбилеев и корпоративов",
-        cap: 35,
-        priceText: "Входит в аренду",
-        tags: ["До 35 гостей", "Музыка и ТВ", "Укомплектованная кухня"],
-        imgs: ["3.jpg", ...g12.slice(0, 11)]
-      },
-      {
-        title: "Банкетный зал 50 м² (Брусянская, 14)",
-        area: "Брусянская, 14",
-        addr: "Светлый зал для семейных праздников, дней рождения и вечеринок",
-        cap: 30,
-        priceText: "Входит в аренду",
-        tags: ["До 30 гостей", "Банкетная мебель", "Удобный подъезд"],
-        imgs: ["4.jpg", ...g12.slice(0, 11)]
-      },
-      {
-        title: "Уютные спальные комнаты для гостей",
-        area: "Брусянская, 14",
-        addr: "Изолированные спальни со свежим постельным бельём",
-        cap: 30,
-        priceText: "Входит в аренду",
-        tags: ["Свежее бельё", "Полотенца", "Поддержка 24/7"],
-        imgs: ["5.jpg", ...g12.slice(0, 11)]
-      },
-      {
-        title: "Закрытая территория и парковка",
-        area: "Даманцев, 14",
-        addr: "Парковка на 12–14 машин, баня на дровах и мангальная зона",
-        cap: 35,
-        priceText: "Бесплатно для гостей",
-        tags: ["12–14 машиномест", "Баня и мангал", "Доставка 24/7"],
-        imgs: ["6.jpg", ...g12.slice(0, 11)]
-      }
-    ];
+        {
+          title: "Гостевой дом на ул. Брусянской, 14",
+          area: "Брусянская, 14",
+          addr: "Банкетный зал 50 м², до 30 персон, финская сауна, спальные комнаты, парковка на 12–14 машин",
+          cap: 30,
+          priceText: "от 17 000 ₽/сут.",
+          tags: ["Зал 50 м²", "До 30 персон", "Финская сауна", "Парковка 12–14 авто"],
+          imgs: ["./1.jpg", "./2.jpg", "./3.jpg", "./4.jpg", "./5.jpg", "./6.jpg", "./7.jpg"]
+        },
+        {
+          title: "Банкетный зал 50 м² (Брусянская, 14)",
+          area: "Брусянская, 14",
+          addr: "Светлый зал для дней рождения, свадеб, юбилеев и корпоративов с банкетной мебелью и музыкой",
+          cap: 30,
+          priceText: "Входит в аренду",
+          tags: ["До 30 гостей", "Музыка и ТВ", "Укомплектованная кухня"],
+          imgs: ["./4.jpg", "./2.jpg", "./3.jpg"]
+        },
+        {
+          title: "Финская сауна и спальни (Брусянская, 14)",
+          area: "Брусянская, 14",
+          addr: "Сауна из натурального дерева, уютные спальные комнаты со свежим бельём и полотенцами",
+          cap: 30,
+          priceText: "Входит в аренду",
+          tags: ["Финская сауна", "Спальни для гостей", "Свежее бельё"],
+          imgs: ["./5.jpg", "./6.jpg", "./7.jpg"]
+        },
+        {
+          title: "Домик Луна на ул. Даманцев, 14",
+          area: "Даманцев, 14",
+          addr: "Просторный банкетный зал 60 м², до 35 персон, 3 спальни, оборудованная кухня, ванная, парковка на 12–14 машин",
+          cap: 35,
+          priceText: "от 17 000 ₽/сут.",
+          tags: ["Зал 60 м²", "До 35 персон", "3 спальни и кухня", "Парковка 12–14 авто"],
+          imgs: ["./10.jpg", "./9.jpg", "./13.jpg", "./14.jpg", "./15.jpg", "./16.jpg", "./8.jpg", "./11.jpg", "./12.jpg"]
+        },
+        {
+          title: "Банкетный зал 60 м² и кухня (Даманцев, 14)",
+          area: "Даманцев, 14",
+          addr: "Просторная банкетная зона для больших компаний до 35 гостей, современная кухня и вся посуда",
+          cap: 35,
+          priceText: "Входит в аренду",
+          tags: ["Зал 60 м²", "До 35 персон", "Оборудованная кухня"],
+          imgs: ["./9.jpg", "./10.jpg", "./8.jpg"]
+        },
+        {
+          title: "Три спальни, ванная и терраса (Даманцев, 14)",
+          area: "Даманцев, 14",
+          addr: "Три изолированные спальные комнаты для комфортной ночёвки гостей, просторная ванная и зона отдыха",
+          cap: 35,
+          priceText: "Входит в аренду",
+          tags: ["3 спальни", "Ванная комната", "Закрытая территория"],
+          imgs: ["./13.jpg", "./14.jpg", "./15.jpg", "./16.jpg", "./11.jpg", "./12.jpg"]
+        }
+      ];
+    
     let activeArea = "Все", activeSort = "default", currentHouseCard = houses[0], currentImgIdx = 0;
     const grid = document.getElementById("catalog-grid");
     const modal = document.getElementById("qv-modal");
   
     modal.innerHTML =
       '<div class="lb-top-bar">' +
-        '<div class="lb-counter" id="lb-counter">1 / 12</div>' +
+        '<div class="lb-counter" id="lb-counter">1 / ' + houses[0].imgs.length + '</div>' +
         '<div class="lb-info-pill" id="lb-title">Гостевой дом</div>' +
         '<button type="button" class="lb-close-btn" id="lb-close" title="Закрыть (Esc)">×</button>' +
       '</div>' +
@@ -363,7 +362,7 @@
       });
     
       document.querySelectorAll(".calc-opt").forEach(c => c.onchange = () => { updateCalc(animTarget); pulsePrice(); });
-      document.querySelectorAll("img").forEach(im => { im.onerror = function () { if (!this.dataset.f) { this.dataset.f = "1"; this.src = "1.jpg"; } }; });
+      document.querySelectorAll("img").forEach(im => { im.onerror = function () { if (!this.dataset.f) { this.dataset.f = "1"; this.src = "./1.jpg"; } }; });
       updateCalc(20);
     
       document.getElementById("book-form").onsubmit = (e) => {
@@ -483,9 +482,9 @@
           if (
             q.includes("залог") || q.includes("депозит") || q.includes("правил") ||
             q.includes("музык") || q.includes("шум") || q.includes("посуд") ||
-            q.includes("мангал") || q.includes("парковк") || q.includes("бан")
+            q.includes("мангал") || q.includes("парковк") || q.includes("саун") || q.includes("бан")
           ) {
-            return "У каждого дома своя парковка на 12–14 машин, мангальная зона, посуда, баня на дровах и охраняемая территория. Детали по залогу и времени громкой музыки уточнит менеджер.";
+            return "У каждого дома своя парковка на 12–14 машин, мангальная зона, посуда, финская сауна и охраняемая территория. Детали по залогу и времени громкой музыки уточнит менеджер.";
           }
     
           if (
@@ -536,72 +535,82 @@
           };
         }
       }
-    
       const stickyWrap = document.getElementById("hero-sticky-wrap");
       const step1El = document.getElementById("hero-step-1");
       const step2El = document.getElementById("hero-step-2");
       const heroBg = document.querySelector(".hero-bg");
-      let heroTick = false;
     
-      function updateStickyHero() {
-        heroTick = false;
+      let targetP = 0;
+      let smoothP = 0;
+    
+      function calcHeroTarget() {
+        if (!stickyWrap || window.innerWidth <= 768) {
+          targetP = 0;
+          return;
+        }
+        const rect = stickyWrap.getBoundingClientRect();
+        const maxScroll = stickyWrap.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+        const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
+        targetP = scrolled / maxScroll;
+      }
+    
+      window.addEventListener("scroll", calcHeroTarget, { passive: true });
+      window.addEventListener("resize", calcHeroTarget, { passive: true });
+      calcHeroTarget();
+    
+      (function renderHero120() {
         if (!stickyWrap) return;
     
         if (window.innerWidth <= 768) {
           if (step1El) { step1El.style.opacity = "1"; step1El.style.transform = "none"; step1El.style.pointerEvents = "auto"; }
           if (step2El) { step2El.style.opacity = "1"; step2El.style.transform = "none"; step2El.style.pointerEvents = "auto"; }
+          requestAnimationFrame(renderHero120);
           return;
         }
     
-        const rect = stickyWrap.getBoundingClientRect();
-        const maxScroll = stickyWrap.offsetHeight - window.innerHeight;
-        if (maxScroll <= 0) return;
+        smoothP += (targetP - smoothP) * 0.11;
+        if (Math.abs(targetP - smoothP) < 0.0005) smoothP = targetP;
     
-        const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
-        const p = scrolled / maxScroll;
+        const p = smoothP;
     
         if (heroBg) {
-          heroBg.style.transform = "scale(" + (1 + p * 0.05).toFixed(4) + ")";
+          heroBg.style.transform = "scale3d(" + (1 + p * 0.06).toFixed(4) + ", " + (1 + p * 0.06).toFixed(4) + ", 1)";
         }
     
         if (step1El && step2El) {
-          if (p <= 0.35) {
+          if (p <= 0.30) {
             step1El.style.opacity = "1";
-            step1El.style.transform = "translateY(0px)";
+            step1El.style.transform = "translate3d(0, 0px, 0)";
             step1El.style.pointerEvents = "auto";
     
             step2El.style.opacity = "0";
-            step2El.style.transform = "translateY(20px)";
+            step2El.style.transform = "translate3d(0, 24px, 0)";
             step2El.style.pointerEvents = "none";
-          } else if (p < 0.55) {
-            const t = (p - 0.35) / 0.20;
-            step1El.style.opacity = (1 - t).toFixed(3);
-            step1El.style.transform = "translateY(" + (-20 * t).toFixed(1) + "px)";
-            step1El.style.pointerEvents = t < 0.5 ? "auto" : "none";
+          } else if (p < 0.65) {
+            const raw = (p - 0.30) / 0.35;
+            const ease = raw * raw * (3 - 2 * raw);
     
-            step2El.style.opacity = t.toFixed(3);
-            step2El.style.transform = "translateY(" + (20 * (1 - t)).toFixed(1) + "px)";
-            step2El.style.pointerEvents = t >= 0.5 ? "auto" : "none";
+            step1El.style.opacity = (1 - ease).toFixed(3);
+            step1El.style.transform = "translate3d(0, " + (-24 * ease).toFixed(2) + "px, 0)";
+            step1El.style.pointerEvents = ease < 0.5 ? "auto" : "none";
+    
+            step2El.style.opacity = ease.toFixed(3);
+            step2El.style.transform = "translate3d(0, " + (24 * (1 - ease)).toFixed(2) + "px, 0)";
+            step2El.style.pointerEvents = ease >= 0.5 ? "auto" : "none";
           } else {
             step1El.style.opacity = "0";
-            step1El.style.transform = "translateY(-20px)";
+            step1El.style.transform = "translate3d(0, -24px, 0)";
             step1El.style.pointerEvents = "none";
     
             step2El.style.opacity = "1";
-            step2El.style.transform = "translateY(0px)";
+            step2El.style.transform = "translate3d(0, 0px, 0)";
             step2El.style.pointerEvents = "auto";
           }
         }
-      }
     
-      window.addEventListener("scroll", () => {
-        if (!heroTick) {
-          heroTick = true;
-          requestAnimationFrame(updateStickyHero);
-        }
-      }, { passive: true });
-      window.addEventListener("resize", updateStickyHero, { passive: true });
-      updateStickyHero();
+        requestAnimationFrame(renderHero120);
+      })();
     
       document.querySelectorAll(".js-dock-pick").forEach(card => {
         card.addEventListener("click", () => {
@@ -613,4 +622,4 @@
         });
       });
     })();
-                          
+                              
