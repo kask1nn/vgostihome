@@ -302,4 +302,438 @@
     white-space: nowrap !important;
     padding: 9px 15px !important;
   }
-                 
+/* === МОБИЛЬНАЯ АДАПТАЦИЯ (<= 768PX) БЕЗ НАЛОЖЕНИЙ === */
+@media (max-width: 768px) {
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100% !important;
+    }
+    .container {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      max-width: 100% !important;
+    }
+  
+    /* 1. Компактная шапка в одну строку */
+    .top-utility,
+    .nav-links,
+    .head-soc-links,
+    .b2b-links {
+      display: none !important;
+    }
+    header#top-nav,
+    header#top-nav.mob-compact {
+      transform: none !important;
+      padding: 0 !important;
+    }
+    .nav {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      height: auto !important;
+      padding: 10px 16px !important;
+      gap: 10px !important;
+    }
+    .logo {
+      font-size: 18px !important;
+    }
+    .head-actions {
+      margin-left: auto !important;
+    }
+    .btn-nav {
+      padding: 8px 14px !important;
+      font-size: 13px !important;
+      white-space: nowrap !important;
+    }
+  
+    /* 2. Первый экран (Hero) вертикальным потоком без наложений */
+    .hero-sticky-wrap {
+      height: auto !important;
+      min-height: auto !important;
+    }
+    .hero-sticky-stage {
+      position: relative !important;
+      top: auto !important;
+      height: auto !important;
+      min-height: auto !important;
+      padding: 84px 0 32px !important;
+      display: block !important;
+    }
+    .hero-bg {
+      background-image: url('./1.jpg') !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      transform: none !important;
+    }
+    .hero-inner {
+      height: auto !important;
+      padding: 0 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+    .hero-slides-box {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+    .hero-slide {
+      position: static !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+      margin: 0 !important;
+    }
+    .hero-s1-grid,
+    .hero-s2-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+    }
+    .hero-s1-left h1 {
+      font-size: 30px !important;
+      line-height: 1.12 !important;
+    }
+    .hero-lead {
+      font-size: 14.5px !important;
+    }
+    .hero-s1-pills {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 6px !important;
+    }
+    .mini-glass-pill {
+      padding: 8px 9px !important;
+    }
+    .mini-glass-pill strong {
+      font-size: 13.5px !important;
+    }
+    .mini-glass-pill span {
+      font-size: 10px !important;
+    }
+    .hero-s2-glass {
+      padding: 18px !important;
+    }
+    .hero-s2-glass h2 {
+      font-size: 22px !important;
+    }
+    .hero-check-list {
+      grid-template-columns: 1fr !important;
+      gap: 6px !important;
+    }
+    .hero-s2-cta {
+      padding: 18px !important;
+    }
+    .hero-s2-cta h3 {
+      font-size: 20px !important;
+    }
+  
+    /* Нижние 4 карточки сеткой 2x2 */
+    .hero-dock {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
+      margin-top: 4px !important;
+    }
+    .dock-card {
+      padding: 8px !important;
+      gap: 8px !important;
+    }
+    .dock-card img {
+      width: 38px !important;
+      height: 38px !important;
+      min-width: 38px !important;
+    }
+    .dock-card strong {
+      font-size: 11.5px !important;
+    }
+    .dock-card span {
+      font-size: 10.5px !important;
+    }
+  
+    /* 3. Сетки в 1 колонку и горизонтальная прокрутка фильтров */
+    .section {
+      padding: 44px 0 !important;
+    }
+    .sec-head h2 {
+      font-size: 26px !important;
+    }
+    .catalog-controls {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .cat-tabs {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px !important;
+      gap: 8px !important;
+    }
+    .cat-tabs .pill {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    .cards,
+    .adv-grid,
+    .calc-grid,
+    .reviews-grid,
+    .foot-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+    }
+    .card,
+    .rev-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    .panel,
+    .summary {
+      padding: 18px !important;
+    }
+    .sum-price {
+      font-size: 32px !important;
+    }
+    .soc-row-2 {
+      grid-template-columns: 1fr !important;
+    }
+  
+    /* 4. Блок «Как добраться»: сверху адреса, снизу карта во всю ширину */
+    .map-section {
+      display: flex !important;
+      flex-direction: column-reverse !important;
+      min-height: auto !important;
+      padding: 16px !important;
+      background: var(--bg) !important;
+    }
+    .map-card {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 16px !important;
+      border-radius: 16px 16px 0 0 !important;
+      box-shadow: none !important;
+    }
+    .map-btns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+    }
+    .map-btns .btn-solid,
+    .map-btns .btn-glass {
+      padding: 10px 8px !important;
+      font-size: 12px !important;
+      text-align: center !important;
+    }
+    .map-frame {
+      position: static !important;
+      width: 100% !important;
+      height: 320px !important;
+      margin: 0 !important;
+      border-radius: 0 0 16px 16px !important;
+      display: block !important;
+    }
+  
+    /* 5. Чат Елены на мобильных */
+    .chat-widget {
+      right: 12px !important;
+      bottom: 12px !important;
+    }
+    .chat-box {
+      position: fixed !important;
+      width: calc(100vw - 24px) !important;
+      max-width: calc(100vw - 24px) !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 76px !important;
+      margin: 0 !important;
+      max-height: 70vh !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .chat-msgs {
+      max-height: 40vh !important;
+      min-height: 140px !important;
+    }
+  }
+  .mob-only { display: none; }
+  @media (max-width: 768px) { .desk-only { display: none; } .mob-only { display: inline; } }
+/* === ЧИСТАЯ КАРТА LEAFLET + МОБИЛЬНЫЕ ПИЛЮЛИ В ШАПКЕ === */
+#leaflet-map.map-frame {
+    height: 100% !important;
+    min-height: 520px;
+    z-index: 1;
+  }
+  .vg-pin {
+    background: #1B6B5A;
+    color: #FFFFFF;
+    border: 2.5px solid #FFFFFF;
+    border-radius: 99px;
+    padding: 5px 11px;
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  .vg-pin.is-amber {
+    background: #C97A4A;
+  }
+  .leaflet-popup-content-wrapper {
+    border-radius: 14px !important;
+    font-family: "Manrope", sans-serif !important;
+  }
+  
+  @media (max-width: 768px) {
+    .nav {
+      flex-wrap: wrap !important;
+      padding: 10px 16px 8px !important;
+      gap: 0 !important;
+    }
+    .nav-links {
+      display: flex !important;
+      order: 3 !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 8px 0 2px !important;
+      gap: 8px !important;
+      overflow-x: auto !important;
+      white-space: nowrap !important;
+      border-top: none !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-links a {
+      display: inline-block !important;
+      flex-shrink: 0 !important;
+      padding: 6px 12px !important;
+      border-radius: 99px !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+    header.scrolled .nav-links a {
+      background: #FFFFFF !important;
+      border-color: var(--line) !important;
+      color: var(--text) !important;
+    }
+    .hero-sticky-stage {
+      padding-top: 112px !important;
+    }
+    .map-section {
+      display: flex !important;
+      flex-direction: column-reverse !important;
+      padding: 16px !important;
+      gap: 0 !important;
+    }
+    .map-card {
+      position: static !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 16px !important;
+      border-radius: 16px 16px 0 0 !important;
+    }
+    .map-btns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 8px !important;
+      margin-top: 4px !important;
+    }
+    .map-btns .btn-solid,
+    .map-btns .btn-glass {
+      padding: 11px 8px !important;
+      font-size: 12px !important;
+      line-height: 1.2 !important;
+    }
+    #leaflet-map.map-frame {
+      position: static !important;
+      width: 100% !important;
+      height: 320px !important;
+      min-height: 320px !important;
+      border-radius: 0 0 16px 16px !important;
+    }
+  }
+/* === ИНТЕРАКТИВНОЕ ПЕРЕТАСКИВАНИЕ КАРТЫ И ШИРИНА ПЛАШЕК === */
+.map-section {
+    position: relative !important;
+  }
+  #leaflet-map {
+    z-index: 1 !important;
+    pointer-events: auto !important;
+    touch-action: pan-x pan-y !important;
+  }
+  .map-section > .container,
+  .map-overlay-wrap {
+    position: relative !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+  }
+  .map-card {
+    position: relative !important;
+    z-index: 4 !important;
+    pointer-events: auto !important;
+  }
+  .leaflet-div-icon {
+    background: transparent !important;
+    border: none !important;
+    width: max-content !important;
+    height: auto !important;
+  }
+  .vg-pin {
+    width: max-content !important;
+    white-space: nowrap !important;
+    padding: 6px 12px !important;
+    display: inline-block !important;
+  }
+/* === МОБИЛЬНАЯ КАРТА БЕЗ НАЛОЖЕНИЙ (<= 768PX) === */
+@media (max-width: 768px) {
+    .map-section {
+      display: flex !important;
+      flex-direction: column-reverse !important;
+      height: auto !important;
+      min-height: auto !important;
+      padding: 16px !important;
+      background: var(--bg) !important;
+    }
+    .map-card {
+      position: static !important;
+      transform: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 18px !important;
+      border-radius: 20px 20px 0 0 !important;
+      box-shadow: none !important;
+    }
+    #leaflet-map,
+    #leaflet-map.map-frame {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100% !important;
+      height: 320px !important;
+      min-height: 320px !important;
+      margin: 0 !important;
+      border-radius: 0 0 20px 20px !important;
+      overflow: hidden !important;
+    }
+  }
+  

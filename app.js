@@ -23,7 +23,6 @@
         }
       });
     });
-  
     const houses = [
         {
           title: "Гостевой дом на ул. Брусянской, 14",
@@ -80,163 +79,161 @@
           imgs: ["./13.jpg", "./14.jpg", "./15.jpg", "./16.jpg", "./11.jpg", "./12.jpg"]
         }
       ];
+      let activeArea = "Все", activeSort = "default", currentHouseCard = houses[0], currentImgIdx = 0;
+      const grid = document.getElementById("catalog-grid");
+      const modal = document.getElementById("qv-modal");
     
-    let activeArea = "Все", activeSort = "default", currentHouseCard = houses[0], currentImgIdx = 0;
-    const grid = document.getElementById("catalog-grid");
-    const modal = document.getElementById("qv-modal");
-  
-    modal.innerHTML =
-      '<div class="lb-top-bar">' +
-        '<div class="lb-counter" id="lb-counter">1 / ' + houses[0].imgs.length + '</div>' +
-        '<div class="lb-info-pill" id="lb-title">Гостевой дом</div>' +
-        '<button type="button" class="lb-close-btn" id="lb-close" title="Закрыть (Esc)">×</button>' +
-      '</div>' +
-      '<div class="lb-stage" id="lb-stage">' +
-        '<button type="button" class="lb-nav prev" id="lb-prev">‹</button>' +
-        '<img id="lb-img" src="" alt="" />' +
-        '<button type="button" class="lb-nav next" id="lb-next">›</button>' +
-      '</div>' +
-      '<div class="lb-bottom-bar">' +
-        '<div class="lb-thumbs" id="lb-thumbs"></div>' +
-        '<button type="button" class="btn-solid" id="lb-book-btn">Рассчитать этот дом</button>' +
-      '</div>';
-  
-    function renderLightboxSlide(idx, dir) {
-      const imgs = currentHouseCard.imgs;
-      currentImgIdx = (idx + imgs.length) % imgs.length;
-      const imgEl = document.getElementById("lb-img");
-      const counterEl = document.getElementById("lb-counter");
-      const thumbsEl = document.getElementById("lb-thumbs");
-  
-      const shift = dir ? dir * 18 : 0;
-      imgEl.style.opacity = "0";
-      imgEl.style.transform = "translateX(" + shift + "px) scale(0.98)";
-      setTimeout(() => {
-        imgEl.src = imgs[currentImgIdx];
-        imgEl.style.opacity = "1";
-        imgEl.style.transform = "translateX(0) scale(1)";
-      }, 120);
-  
-      counterEl.textContent = (currentImgIdx + 1) + " / " + imgs.length;
-      thumbsEl.innerHTML = imgs.map((s, i) =>
-        '<img src="' + s + '" class="' + (i === currentImgIdx ? "active" : "") + '" data-i="' + i + '" />'
-      ).join("");
-      thumbsEl.querySelectorAll("img").forEach(t => {
-        t.onclick = (e) => { e.stopPropagation(); renderLightboxSlide(+t.dataset.i, +t.dataset.i > currentImgIdx ? 1 : -1); };
-      });
-      const activeThumb = thumbsEl.querySelector("img.active");
-      if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-  
-    function openHouseModal(item) {
-      currentHouseCard = item;
-      document.getElementById("lb-title").textContent = item.title + " • " + item.priceText;
-      renderLightboxSlide(0, 0);
-      modal.classList.add("open");
-      document.body.classList.add("modal-open");
-    }
-  
-    function closeLightbox() {
-      modal.classList.remove("open");
-      document.body.classList.remove("modal-open");
-    }
-  
-    document.getElementById("lb-close").onclick = closeLightbox;
-    document.getElementById("lb-prev").onclick = (e) => { e.stopPropagation(); renderLightboxSlide(currentImgIdx - 1, -1); };
-    document.getElementById("lb-next").onclick = (e) => { e.stopPropagation(); renderLightboxSlide(currentImgIdx + 1, 1); };
-    document.getElementById("lb-stage").onclick = (e) => { if (e.target.id === "lb-stage") closeLightbox(); };
-  
-    let touchStartX = 0;
-    const stageEl = document.getElementById("lb-stage");
-    stageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    stageEl.addEventListener("touchend", (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 40) renderLightboxSlide(currentImgIdx + (diff > 0 ? 1 : -1), diff > 0 ? 1 : -1);
-    }, { passive: true });
-  
-    document.addEventListener("keydown", (e) => {
-      if (!modal.classList.contains("open")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowRight") renderLightboxSlide(currentImgIdx + 1, 1);
-      if (e.key === "ArrowLeft") renderLightboxSlide(currentImgIdx - 1, -1);
-    });
-    let selectedHouse = "Брусянская, 14", weekdayRate = 17000, weekendRate = 25000, dayMode = "auto";
-    let animTarget = 20, smoothPos = 20, smoothVel = 0;
-  
-    const rng120 = document.getElementById("days-range");
-    const dInEl = document.getElementById("b-in");
-    const dOutEl = document.getElementById("b-out");
-    const priceEl = document.getElementById("total-price");
-    const oldPriceEl = document.getElementById("old-price");
-    const houseSelect = document.getElementById("b-house");
-  
-    function fmtDate(d) {
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    }
-  
-    const today = new Date();
-    const out1 = new Date(today); out1.setDate(today.getDate() + 1);
-    if (dInEl) dInEl.value = fmtDate(today);
-    if (dOutEl) dOutEl.value = fmtDate(out1);
-  
-    function pulsePrice() {
-      if (!priceEl) return;
-      priceEl.style.transform = "scale(1.04)";
-      setTimeout(() => { priceEl.style.transform = "scale(1)"; }, 180);
-    }
-  
-    function isWeekendDate(dateStr) {
-      if (!dateStr) return false;
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const wd = new Date(y, m - 1, d).getDay();
-      return wd === 5 || wd === 6;
-    }
-  
-    function getCalcState(guestsVal) {
-      const guests = Math.max(10, Math.min(35, Math.round(guestsVal)));
-      let days = 1;
-      if (dInEl && dOutEl && dInEl.value && dOutEl.value) {
-        const [y1, m1, d1] = dInEl.value.split("-").map(Number);
-        const [y2, m2, d2] = dOutEl.value.split("-").map(Number);
-        days = Math.max(1, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000));
+      modal.innerHTML =
+        '<div class="lb-top-bar">' +
+          '<div class="lb-counter" id="lb-counter">1 / ' + houses[0].imgs.length + '</div>' +
+          '<div class="lb-info-pill" id="lb-title">Гостевой дом</div>' +
+          '<button type="button" class="lb-close-btn" id="lb-close" title="Закрыть (Esc)">×</button>' +
+        '</div>' +
+        '<div class="lb-stage" id="lb-stage">' +
+          '<button type="button" class="lb-nav prev" id="lb-prev">‹</button>' +
+          '<img id="lb-img" src="" alt="" />' +
+          '<button type="button" class="lb-nav next" id="lb-next">›</button>' +
+        '</div>' +
+        '<div class="lb-bottom-bar">' +
+          '<div class="lb-thumbs" id="lb-thumbs"></div>' +
+          '<button type="button" class="btn-solid" id="lb-book-btn">Рассчитать этот дом</button>' +
+        '</div>';
+    
+      function renderLightboxSlide(idx, dir) {
+        const imgs = currentHouseCard.imgs;
+        currentImgIdx = (idx + imgs.length) % imgs.length;
+        const imgEl = document.getElementById("lb-img");
+        const counterEl = document.getElementById("lb-counter");
+        const thumbsEl = document.getElementById("lb-thumbs");
+    
+        const shift = dir ? dir * 18 : 0;
+        imgEl.style.opacity = "0";
+        imgEl.style.transform = "translateX(" + shift + "px) scale(0.98)";
+        setTimeout(() => {
+          imgEl.src = imgs[currentImgIdx];
+          imgEl.style.opacity = "1";
+          imgEl.style.transform = "translateX(0) scale(1)";
+        }, 120);
+    
+        counterEl.textContent = (currentImgIdx + 1) + " / " + imgs.length;
+        thumbsEl.innerHTML = imgs.map((s, i) =>
+          '<img src="' + s + '" class="' + (i === currentImgIdx ? "active" : "") + '" data-i="' + i + '" />'
+        ).join("");
+        thumbsEl.querySelectorAll("img").forEach(t => {
+          t.onclick = (e) => { e.stopPropagation(); renderLightboxSlide(+t.dataset.i, +t.dataset.i > currentImgIdx ? 1 : -1); };
+        });
+        const activeThumb = thumbsEl.querySelector("img.active");
+        if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
-      const useWeekend = dayMode === "weekend" || (dayMode === "auto" && isWeekendDate(dInEl ? dInEl.value : ""));
-      const baseDayRate = useWeekend ? weekendRate : weekdayRate;
-      const extraGuests = guests > 20 ? (guests - 20) * 500 : 0;
-  
-      let onceOpts = 0;
-      const selectedNames = [];
-      document.querySelectorAll(".calc-opt").forEach(c => {
-        const lbl = c.closest("label");
-        if (lbl) lbl.classList.toggle("checked-card", c.checked);
-        if (c.checked) {
-          if (c.dataset.once) onceOpts += +c.dataset.once;
-          if (c.dataset.optname) selectedNames.push(c.dataset.optname);
+      function openHouseModal(item) {
+        currentHouseCard = item;
+        document.getElementById("lb-title").textContent = item.title + " • " + item.priceText;
+        renderLightboxSlide(0, 0);
+        modal.classList.add("open");
+        document.body.classList.add("modal-open");
+      }
+    
+      function closeLightbox() {
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+      }
+    
+      document.getElementById("lb-close").onclick = closeLightbox;
+      document.getElementById("lb-prev").onclick = (e) => { e.stopPropagation(); renderLightboxSlide(currentImgIdx - 1, -1); };
+      document.getElementById("lb-next").onclick = (e) => { e.stopPropagation(); renderLightboxSlide(currentImgIdx + 1, 1); };
+      document.getElementById("lb-stage").onclick = (e) => { if (e.target.id === "lb-stage") closeLightbox(); };
+    
+      let touchStartX = 0;
+      const stageEl = document.getElementById("lb-stage");
+      stageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      stageEl.addEventListener("touchend", (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 40) renderLightboxSlide(currentImgIdx + (diff > 0 ? 1 : -1), diff > 0 ? 1 : -1);
+      }, { passive: true });
+    
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") renderLightboxSlide(currentImgIdx + 1, 1);
+        if (e.key === "ArrowLeft") renderLightboxSlide(currentImgIdx - 1, -1);
+      });
+      let selectedHouse = "Брусянская, 14", weekdayRate = 17000, weekendRate = 25000, dayMode = "auto";
+      let animTarget = 20, smoothPos = 20, smoothVel = 0;
+    
+      const rng120 = document.getElementById("days-range");
+      const dInEl = document.getElementById("b-in");
+      const dOutEl = document.getElementById("b-out");
+      const priceEl = document.getElementById("total-price");
+      const oldPriceEl = document.getElementById("old-price");
+      const houseSelect = document.getElementById("b-house");
+    
+      function fmtDate(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+    
+      const today = new Date();
+      const out1 = new Date(today); out1.setDate(today.getDate() + 1);
+      if (dInEl) dInEl.value = fmtDate(today);
+      if (dOutEl) dOutEl.value = fmtDate(out1);
+    
+      function pulsePrice() {
+        if (!priceEl) return;
+        priceEl.style.transform = "scale(1.04)";
+        setTimeout(() => { priceEl.style.transform = "scale(1)"; }, 180);
+      }
+    
+      function isWeekendDate(dateStr) {
+        if (!dateStr) return false;
+        const [y, m, d] = dateStr.split("-").map(Number);
+        const wd = new Date(y, m - 1, d).getDay();
+        return wd === 5 || wd === 6;
+      }
+    
+      function getCalcState(guestsVal) {
+        const guests = Math.max(10, Math.min(35, Math.round(guestsVal)));
+        let days = 1;
+        if (dInEl && dOutEl && dInEl.value && dOutEl.value) {
+          const [y1, m1, d1] = dInEl.value.split("-").map(Number);
+          const [y2, m2, d2] = dOutEl.value.split("-").map(Number);
+          days = Math.max(1, Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000));
         }
-      });
-  
-      const rawTotal = baseDayRate * days + extraGuests + onceOpts;
-      const total = days >= 2 ? Math.round(rawTotal * 0.9) : rawTotal;
-      return { guests, days, useWeekend, rawTotal, total, selectedNames };
-    }
-  
-    function updateCalc(guestsVal) {
-      const st = getCalcState(guestsVal);
-      document.getElementById("days-val").textContent = st.guests + " персон";
-      const discEl = document.getElementById("discount-info");
-  
-      if (st.days >= 2) {
-        priceEl.textContent = st.total.toLocaleString("ru-RU") + " ₽";
-        oldPriceEl.textContent = st.rawTotal.toLocaleString("ru-RU") + " ₽";
-        discEl.textContent = "Скидка 10% за аренду от 2 суток! • " + (st.useWeekend ? "Тариф выходного дня" : "Тариф буднего дня");
-      } else {
-        priceEl.textContent = st.total.toLocaleString("ru-RU") + " ₽";
-        oldPriceEl.textContent = "";
-        discEl.textContent = (st.useWeekend ? "Тариф выходного дня (Пт–Сб)" : "Тариф буднего дня (Вс–Чт)") + " • Парковка на 12–14 машин включена";
+        const useWeekend = dayMode === "weekend" || (dayMode === "auto" && isWeekendDate(dInEl ? dInEl.value : ""));
+        const baseDayRate = useWeekend ? weekendRate : weekdayRate;
+        const extraGuests = guests > 20 ? (guests - 20) * 500 : 0;
+    
+        let onceOpts = 0;
+        const selectedNames = [];
+        document.querySelectorAll(".calc-opt").forEach(c => {
+          const lbl = c.closest("label");
+          if (lbl) lbl.classList.toggle("checked-card", c.checked);
+          if (c.checked) {
+            if (c.dataset.once) onceOpts += +c.dataset.once;
+            if (c.dataset.optname) selectedNames.push(c.dataset.optname);
+          }
+        });
+    
+        const rawTotal = baseDayRate * days + extraGuests + onceOpts;
+        const total = days >= 2 ? Math.round(rawTotal * 0.9) : rawTotal;
+        return { guests, days, useWeekend, rawTotal, total, selectedNames };
       }
-      document.getElementById("sum-desc").textContent = "ул. " + selectedHouse + " • " + st.days + " сут. • " + st.guests + " персон";
-    }
-    function handleDateChange() {
+    
+      function updateCalc(guestsVal) {
+        const st = getCalcState(guestsVal);
+        document.getElementById("days-val").textContent = st.guests + " персон";
+        const discEl = document.getElementById("discount-info");
+    
+        if (st.days >= 2) {
+          priceEl.textContent = st.total.toLocaleString("ru-RU") + " ₽";
+          oldPriceEl.textContent = st.rawTotal.toLocaleString("ru-RU") + " ₽";
+          discEl.textContent = "Скидка 10% за аренду от 2 суток! • " + (st.useWeekend ? "Тариф выходного дня" : "Тариф буднего дня");
+        } else {
+          priceEl.textContent = st.total.toLocaleString("ru-RU") + " ₽";
+          oldPriceEl.textContent = "";
+          discEl.textContent = (st.useWeekend ? "Тариф выходного дня (Пт–Сб)" : "Тариф буднего дня (Вс–Чт)") + " • Парковка на 12–14 машин включена";
+        }
+        document.getElementById("sum-desc").textContent = "ул. " + selectedHouse + " • " + st.days + " сут. • " + st.guests + " персон";
+      }
+      function handleDateChange() {
         if (dInEl && dOutEl && dInEl.value && dOutEl.value) {
           const [y1, m1, d1] = dInEl.value.split("-").map(Number);
           const [y2, m2, d2] = dOutEl.value.split("-").map(Number);
@@ -397,44 +394,104 @@
       } else {
         revealTargets.forEach(el => el.classList.add("in-view"));
       }
-    
-      const slM = String.fromCharCode(47);
-      const wBase = "https:" + slM + slM + "yandex.ru" + slM + "map-widget" + slM + "v1" + slM;
-      const mBase = "https:" + slM + slM + "yandex.ru" + slM + "maps" + slM;
-      const mapFrame = document.getElementById("yandex-map-frame");
+      const mBase = "https:" + sl + sl + "yandex.ru" + sl + "maps" + sl;
       const routeBtn = document.getElementById("map-route-btn");
       const addrBtns = document.querySelectorAll(".map-addr-btn");
+      const mapEl = document.getElementById("leaflet-map");
     
-      const mapConfigs = {
-        all: {
-          src: wBase + "?ll=60.747628%2C56.799936&z=17&pt=60.748391,56.800104,pm2gnm~60.746864,56.799769,pm2rdm",
-          route: mBase + "?text=" + encodeURIComponent("Екатеринбург, Брусянская улица, 14")
-        },
+      const housesGeo = {
         "1": {
-          src: wBase + "?ll=60.748391%2C56.800104&z=18&pt=60.748391,56.800104,pm2gnm",
+          coords: [56.800104, 60.748391],
+          title: "Дом №1 — ул. Брусянская, 14",
+          desc: "Екатеринбург, Лечебный мкр. • Банкетный зал 50 м², до 30 персон",
           route: mBase + "?text=" + encodeURIComponent("Екатеринбург, Брусянская улица, 14")
         },
         "2": {
-          src: wBase + "?ll=60.746864%2C56.799769&z=18&pt=60.746864,56.799769,pm2rdm",
+          coords: [56.799769, 60.746864],
+          title: "Дом №2 — Домик Луна",
+          desc: "Екатеринбург, Лечебный мкр., ул. Даманцев, 14 • Зал 60 м², до 35 персон",
           route: mBase + "?text=" + encodeURIComponent("Екатеринбург, улица Даманцев, 14")
         }
       };
+      if (routeBtn) routeBtn.href = housesGeo["1"].route;
+
+      function initLeafletMap() {
+        if (!mapEl || typeof L === "undefined") return;
+        const lMap = L.map("leaflet-map", {
+          attributionControl: false,
+          zoomControl: false,
+          dragging: true,
+          touchZoom: true,
+          doubleClickZoom: true,
+          boxZoom: true,
+          scrollWheelZoom: false
+        }).setView([56.799936, 60.747628], 17);
     
-      function setMapView(key) {
-        const cfg = mapConfigs[key] || mapConfigs.all;
-        if (mapFrame) mapFrame.src = cfg.src;
-        if (routeBtn) routeBtn.href = cfg.route;
-      }
+        L.control.zoom({ position: "topright" }).addTo(lMap);
     
-      setMapView("all");
+          
+          
+          
     
-      addrBtns.forEach(btn => {
-        btn.onclick = () => {
-          addrBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          setMapView(btn.dataset.house);
+        const arcgisUrl = "https:" + sl + sl + "server.arcgisonline.com" + sl + "ArcGIS" + sl + "rest" + sl + "services" + sl + "World_Street_Map" + sl + "MapServer" + sl + "tile" + sl + "{z}" + sl + "{y}" + sl + "{x}";
+        L.tileLayer(arcgisUrl, {
+          maxZoom: 18,
+          attribution: "&copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap"
+        }).addTo(lMap);
+        const icon1 = L.divIcon({
+          className: "",
+          html: '<div class="vg-pin">Дом №1 • Брусянская, 14</div>',
+          iconSize: new Array(174, 32),
+          iconAnchor: new Array(87, 16)
+        });
+        const icon2 = L.divIcon({
+          className: "",
+          html: '<div class="vg-pin is-amber">Домик Луна • Даманцев, 14</div>',
+          iconSize: new Array(184, 32),
+          iconAnchor: new Array(92, 16)
+        });
+    
+        const markers = {
+          "1": L.marker(housesGeo["1"].coords, { icon: icon1 }).addTo(lMap)
+            .bindPopup("<strong>" + housesGeo["1"].title + "</strong><br>" + housesGeo["1"].desc),
+          "2": L.marker(housesGeo["2"].coords, { icon: icon2 }).addTo(lMap)
+            .bindPopup("<strong>" + housesGeo["2"].title + "</strong><br>" + housesGeo["2"].desc)
+        };
+    
+        addrBtns.forEach(btn => {
+          btn.onclick = () => {
+            addrBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const key = btn.dataset.house;
+            const item = housesGeo[key];
+            if (item) {
+              if (routeBtn) routeBtn.href = item.route;
+              lMap.flyTo(item.coords, 17, { duration: 0.9 });
+              if (markers[key]) markers[key].openPopup();
+            }
         };
       });
+    
+      setTimeout(() => {
+        lMap.invalidateSize();
+      }, 200);
+      window.addEventListener("resize", () => {
+        lMap.invalidateSize();
+      }, { passive: true });
+    }
+    
+      if (mapEl) {
+        const cdnRoot = "https:" + sl + sl + "unpkg.com" + sl + "leaflet@1.9.4" + sl + "dist" + sl;
+        const lCss = document.createElement("link");
+        lCss.rel = "stylesheet";
+        lCss.href = cdnRoot + "leaflet.css";
+        document.head.appendChild(lCss);
+    
+        const lJs = document.createElement("script");
+        lJs.src = cdnRoot + "leaflet.js";
+        lJs.onload = initLeafletMap;
+        document.body.appendChild(lJs);
+      }
       const cBox = document.getElementById("chat-box");
       const cToggle = document.getElementById("chat-toggle");
       const cClose = document.getElementById("chat-close");
@@ -471,7 +528,6 @@
           ) {
             return "Аренда дома в будни от 17 000 ₽, в выходные от 25 000 ₽ (зависит от числа гостей и допуслуг). Точную сумму можно сразу прикинуть в калькуляторе на сайте или уточнить в Telegram.";
           }
-    
           if (
             q.includes("дат") || q.includes("свободн") || q.includes("забронир") ||
             q.includes("бронь") || q.includes("числ") || q.includes("январ") ||
@@ -479,6 +535,7 @@
           ) {
             return "Актуальный календарь свободных дат и бронь по предоплате уточняются напрямую у менеджера — напишите в Telegram, ответим за пару минут.";
           }
+    
           if (
             q.includes("залог") || q.includes("депозит") || q.includes("правил") ||
             q.includes("музык") || q.includes("шум") || q.includes("посуд") ||
@@ -622,4 +679,4 @@
         });
       });
     })();
-                              
+    
