@@ -312,6 +312,7 @@
       document.getElementById("lb-book-btn").onclick = () => goToBooking(currentHouseCard);
     
       function renderCatalog() {
+        if (!grid) return;
         let list = houses.filter(h => activeArea === "Все" || h.area === activeArea);
         if (activeSort === "asc") list.sort((a, b) => a.cap - b.cap);
         if (activeSort === "desc") list.sort((a, b) => b.cap - a.cap);
@@ -339,6 +340,7 @@
       });
       document.getElementById("cat-sort").onchange = (e) => { activeSort = e.target.value; renderCatalog(); };
       renderCatalog();
+      document.addEventListener("DOMContentLoaded", renderCatalog);
     
       document.querySelectorAll("#apt-pills .pill").forEach(b => b.onclick = () => {
         selectHouseByName(b.dataset.house);
@@ -401,54 +403,52 @@
     
       const housesGeo = {
         "1": {
-          coords: [56.800104, 60.748391],
+          coords: new Array(56.800104, 60.748391),
           title: "Дом №1 — ул. Брусянская, 14",
-          desc: "Екатеринбург, Лечебный мкр. • Банкетный зал 50 м², до 30 персон",
+          desc: "Екатеринбург, Лечебный микрорайон • Банкетный зал 50 м², до 30 персон",
           route: mBase + "?text=" + encodeURIComponent("Екатеринбург, Брусянская улица, 14")
         },
         "2": {
-          coords: [56.799769, 60.746864],
+          coords: new Array(56.799769, 60.746864),
           title: "Дом №2 — Домик Луна",
-          desc: "Екатеринбург, Лечебный мкр., ул. Даманцев, 14 • Зал 60 м², до 35 персон",
+          desc: "Екатеринбург, Лечебный микрорайон, ул. Даманцев, 14 • Зал 60 м², до 35 персон",
           route: mBase + "?text=" + encodeURIComponent("Екатеринбург, улица Даманцев, 14")
         }
       };
+    
       if (routeBtn) routeBtn.href = housesGeo["1"].route;
-
+    
       function initLeafletMap() {
         if (!mapEl || typeof L === "undefined") return;
         const lMap = L.map("leaflet-map", {
-          attributionControl: false,
-          zoomControl: false,
           dragging: true,
           touchZoom: true,
           doubleClickZoom: true,
           boxZoom: true,
-          scrollWheelZoom: false
-        }).setView([56.799936, 60.747628], 17);
+          scrollWheelZoom: false,
+          attributionControl: false,
+          zoomControl: false
+        }).setView([56.799936, 60.747628], 16);
     
         L.control.zoom({ position: "topright" }).addTo(lMap);
     
-          
-          
-          
-    
-        const arcgisUrl = "https:" + sl + sl + "server.arcgisonline.com" + sl + "ArcGIS" + sl + "rest" + sl + "services" + sl + "World_Street_Map" + sl + "MapServer" + sl + "tile" + sl + "{z}" + sl + "{y}" + sl + "{x}";
+        const arcgisUrl = "https://server." + "arcgisonline.com" + "/ArcGIS/rest/services/" + "World_Street_Map/MapServer/tile/" + "{z}/{y}/{x}";
+
         L.tileLayer(arcgisUrl, {
-          maxZoom: 18,
-          attribution: "&copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap"
+          maxZoom: 17
         }).addTo(lMap);
+    
         const icon1 = L.divIcon({
           className: "",
           html: '<div class="vg-pin">Дом №1 • Брусянская, 14</div>',
-          iconSize: new Array(174, 32),
-          iconAnchor: new Array(87, 16)
+          iconSize: null,
+          iconAnchor: [87, 16]
         });
         const icon2 = L.divIcon({
           className: "",
           html: '<div class="vg-pin is-amber">Домик Луна • Даманцев, 14</div>',
-          iconSize: new Array(184, 32),
-          iconAnchor: new Array(92, 16)
+          iconSize: null,
+          iconAnchor: [92, 16]
         });
     
         const markers = {
@@ -466,19 +466,16 @@
             const item = housesGeo[key];
             if (item) {
               if (routeBtn) routeBtn.href = item.route;
-              lMap.flyTo(item.coords, 17, { duration: 0.9 });
+              lMap.flyTo(item.coords, 16, { duration: 0.9 });
               if (markers[key]) markers[key].openPopup();
             }
-        };
-      });
+          };
+        });
     
-      setTimeout(() => {
-        lMap.invalidateSize();
-      }, 200);
-      window.addEventListener("resize", () => {
-        lMap.invalidateSize();
-      }, { passive: true });
-    }
+        setTimeout(() => { lMap.invalidateSize(); }, 200);
+        window.addEventListener("resize", () => { lMap.invalidateSize(); }, { passive: true });
+      }
+    
     
       if (mapEl) {
         const cdnRoot = "https:" + sl + sl + "unpkg.com" + sl + "leaflet@1.9.4" + sl + "dist" + sl;
@@ -549,7 +546,7 @@
             q.includes("зал") || q.includes("спальн") || q.includes("брусянск") ||
             q.includes("даманцев") || q.includes("луна")
           ) {
-            return "У нас два просторных дома в Екатеринбурге: на ул. Брусянской, 14 (зал 50 м², до 30 персон) и «Домик Луна» на ул. Даманцев, 14 (зал 60 м², до 35 персон). В обоих домах есть отдельные спальни.";
+            return "У нас два просторных дома в Екатеринбурге (Лечебный микрорайон): на ул. Брусянской, 14 (зал 50 м², до 30 персон) и «Домик Луна» на ул. Даманцев, 14 (зал 60 м², до 35 персон). В обоих домах есть отдельные спальни.";
           }
     
           return "Чтобы не ошибиться с деталями, лучше уточнить этот момент напрямую у менеджера в Telegram — он на связи 24/7.";

@@ -736,4 +736,7 @@
       overflow: hidden !important;
     }
   }
+  .leaflet-control-attribution {
+    display: none !important;
+  }
   
