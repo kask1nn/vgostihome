@@ -647,77 +647,72 @@
   const step2El = document.getElementById("hero-step-2");
   const heroBg = document.querySelector(".hero-bg");
 
-  let targetP = 0;
-  let smoothP = 0;
+  let ticking = false;
 
-  function calcHeroTarget() {
-    if (!stickyWrap || window.innerWidth <= 768) {
-      targetP = 0;
+  function updateHeroSlides() {
+    ticking = false;
+    if (!stickyWrap || !step1El || !step2El) return;
+
+    if (window.innerWidth <= 768) {
+      step1El.style.opacity = "1";
+      step1El.style.transform = "none";
+      step1El.style.pointerEvents = "auto";
+      step2El.style.opacity = "1";
+      step2El.style.transform = "none";
+      step2El.style.pointerEvents = "auto";
       return;
     }
+
     const rect = stickyWrap.getBoundingClientRect();
     const maxScroll = stickyWrap.offsetHeight - window.innerHeight;
     if (maxScroll <= 0) return;
-    const scrolled = Math.min(Math.max(-rect.top, 0), maxScroll);
-    targetP = scrolled / maxScroll;
+
+    const p = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+
+    if (heroBg) {
+      heroBg.style.transform = "scale3d(" + (1 + p * 0.05).toFixed(4) + ", " + (1 + p * 0.05).toFixed(4) + ", 1)";
+    }
+
+    if (p <= 0.35) {
+      step1El.style.opacity = "1";
+      step1El.style.transform = "translate3d(0, 0, 0)";
+      step1El.style.pointerEvents = "auto";
+
+      step2El.style.opacity = "0";
+      step2El.style.transform = "translate3d(0, 24px, 0)";
+      step2El.style.pointerEvents = "none";
+    } else if (p < 0.40) {
+      const t = (p - 0.35) / 0.05;
+      step1El.style.opacity = (1 - t).toFixed(3);
+      step1El.style.transform = "translate3d(0, " + (-18 * t).toFixed(1) + "px, 0)";
+      step1El.style.pointerEvents = "none";
+
+      step2El.style.opacity = "0";
+      step2El.style.transform = "translate3d(0, 24px, 0)";
+      step2El.style.pointerEvents = "none";
+    } else {
+      const t = Math.min((p - 0.40) / 0.25, 1);
+      step1El.style.opacity = "0";
+      step1El.style.transform = "translate3d(0, -24px, 0)";
+      step1El.style.pointerEvents = "none";
+
+      step2El.style.opacity = t.toFixed(3);
+      step2El.style.transform = "translate3d(0, " + (24 * (1 - t)).toFixed(1) + "px, 0)";
+      step2El.style.pointerEvents = t > 0.5 ? "auto" : "none";
+    }
   }
 
-  window.addEventListener("scroll", calcHeroTarget, { passive: true });
-  window.addEventListener("resize", calcHeroTarget, { passive: true });
-  calcHeroTarget();
-
-  (function renderHero120() {
-    if (!stickyWrap) return;
-
-    if (window.innerWidth <= 768) {
-      if (step1El) { step1El.style.opacity = "1"; step1El.style.transform = "none"; step1El.style.pointerEvents = "auto"; }
-      if (step2El) { step2El.style.opacity = "1"; step2El.style.transform = "none"; step2El.style.pointerEvents = "auto"; }
-      requestAnimationFrame(renderHero120);
-      return;
+  function onHeroScroll() {
+    if (!ticking) {
+      requestAnimationFrame(updateHeroSlides);
+      ticking = true;
     }
+  }
 
-    if (Math.abs(targetP - smoothP) > 0.0005) {
-      smoothP += (targetP - smoothP) * 0.11;
-      const p = smoothP;
+  window.addEventListener("scroll", onHeroScroll, { passive: true });
+  window.addEventListener("resize", onHeroScroll, { passive: true });
+  updateHeroSlides();
 
-      if (heroBg) {
-        heroBg.style.transform = "scale3d(" + (1 + p * 0.06).toFixed(4) + ", " + (1 + p * 0.06).toFixed(4) + ", 1)";
-      }
-
-      if (step1El && step2El) {
-        if (p <= 0.30) {
-          step1El.style.opacity = "1";
-          step1El.style.transform = "translate3d(0, 0px, 0)";
-          step1El.style.pointerEvents = "auto";
-
-          step2El.style.opacity = "0";
-          step2El.style.transform = "translate3d(0, 24px, 0)";
-          step2El.style.pointerEvents = "none";
-        } else if (p < 0.65) {
-          const raw = (p - 0.30) / 0.35;
-          const ease = raw * raw * (3 - 2 * raw);
-
-          step1El.style.opacity = (1 - ease).toFixed(3);
-          step1El.style.transform = "translate3d(0, " + (-24 * ease).toFixed(2) + "px, 0)";
-          step1El.style.pointerEvents = ease < 0.5 ? "auto" : "none";
-
-          step2El.style.opacity = ease.toFixed(3);
-          step2El.style.transform = "translate3d(0, " + (24 * (1 - ease)).toFixed(2) + "px, 0)";
-          step2El.style.pointerEvents = ease >= 0.5 ? "auto" : "none";
-        } else {
-          step1El.style.opacity = "0";
-          step1El.style.transform = "translate3d(0, -24px, 0)";
-          step1El.style.pointerEvents = "none";
-
-          step2El.style.opacity = "1";
-          step2El.style.transform = "translate3d(0, 0px, 0)";
-          step2El.style.pointerEvents = "auto";
-        }
-      }
-    }
-
-    requestAnimationFrame(renderHero120);
-  })();
 
   document.querySelectorAll(".js-dock-pick").forEach(card => {
     card.addEventListener("click", () => {

@@ -456,3 +456,71 @@
 </script>
 </body>
 </html>
+<style>
+  .rh-reveal {
+    opacity: 0 !important;
+    transform: translateY(34px) scale(0.985) !important;
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: opacity, transform;
+  }
+  .rh-reveal.is-in {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+  }
+</style>
+
+<script>
+  (function () {
+    function setupRedHouseReveal() {
+      const sections = Array.from(document.querySelectorAll("main section, section")).filter(
+        (sec, idx) => idx > 0 && !sec.closest("header")
+      );
+
+      const items = [];
+      sections.forEach((sec) => {
+        const blocks = sec.querySelectorAll(
+          ":scope > div > div, :scope > .container > div, article, li, details, form, [class*='card'], [class*='item'], [class*='grid'] > div"
+        );
+        if (blocks.length > 0) {
+          blocks.forEach((el) => {
+            if (!el.closest("#leaflet-map") && el.offsetHeight > 40) {
+              items.push(el);
+            }
+          });
+        } else {
+          items.push(sec);
+        }
+      });
+
+      const uniqueItems = Array.from(new Set(items));
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+            } else {
+              entry.target.classList.remove("is-in");
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      uniqueItems.forEach((el, i) => {
+        el.classList.add("rh-reveal");
+        el.style.transitionDelay = ((i % 3) * 0.07) + "s";
+        io.observe(el);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupRedHouseReveal);
+    } else {
+      setupRedHouseReveal();
+    }
+  })();
+</script>
+
+
